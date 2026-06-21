@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ريان باك - قائمة الأسعار</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="brand">
+                <i class="fas fa-box"></i>
+                <h1>ريان باك للتعبئة والتغليف</h1>
+            </div>
+            <div class="header-actions">
+                <a href="dashboard.html" class="btn-dashboard">
+                    <i class="fas fa-chart-line"></i> لوحة التحكم
+                </a>
+                <button id="printBtn" class="btn-print">
+                    <i class="fas fa-print"></i> طباعة
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>📦 قائمة الأسعار</h2>
+            <p>جميع منتجاتنا من التعبئة والتغليف بأحدث الأسعار</p>
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> 01555611536</span>
+                <span><i class="fas fa-phone"></i> 01211145111</span>
+                <span><i class="fas fa-envelope"></i> backrayan@gmail.com</span>
+                <span><i class="fas fa-globe"></i> alrayanpack.com</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAIN LAYOUT: Sidebar + Content ===== -->
+    <div class="main-layout">
+        <!-- Sidebar Categories -->
+        <aside class="categories-sidebar">
+            <div class="sidebar-title">
+                <i class="fas fa-list"></i>
+                <span>الأقسام</span>
+            </div>
+            <ul id="categoryList" class="category-list">
+                <!-- يتم إدراج الفئات هنا بواسطة JavaScript -->
+            </ul>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="mainSearch" placeholder="🔍 ابحث عن منتج..." />
+            </div>
+
+            <!-- Category Title -->
+            <div class="category-header">
+                <h2 id="currentCategoryTitle">جميع المنتجات</h2>
+                <span id="productCount">0 منتج</span>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-wrapper">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>العدد</th>
+                            <th>السعر</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- يتم إدراج البيانات هنا -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="table-footer">
+                <p>* الأسعار غير ثابتة وقابلة للتغيير - للاستفسار تواصل معنا</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>📍 جميع الحقوق محفوظة © ريان باك للتعبئة والتغليف</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

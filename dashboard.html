@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة التحكم - ريان باك</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <!-- ===== LOGIN ===== -->
+    <div id="loginWrapper" class="login-wrapper">
+        <div class="login-card">
+            <div class="brand">
+                <i class="fas fa-box"></i>
+                <h1>ريان باك</h1>
+                <p>تسجيل الدخول للوحة التحكم</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="اسم المستخدم" value="admin" required />
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="كلمة المرور" value="admin123" required />
+                </div>
+                <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> دخول</button>
+                <div id="loginError" class="login-error"></div>
+            </form>
+            <div class="login-footer"><span>admin / admin123</span></div>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div id="dashboard" class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="brand-side">
+                <i class="fas fa-chart-pie"></i>
+                <h2>الأسعار</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" data-tab="dashboard"><i class="fas fa-th-large"></i><span>لوحة التحكم</span></li>
+                <li data-tab="prices"><i class="fas fa-list-ul"></i><span>قائمة الأسعار</span></li>
+                <li data-tab="add"><i class="fas fa-plus-circle"></i><span>إضافة منتج</span></li>
+                <li data-tab="settings"><i class="fas fa-cog"></i><span>الإعدادات</span></li>
+                <li class="logout-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>تسجيل خروج</span></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <div class="topbar">
+                <h2 id="pageTitle">لوحة التحكم</h2>
+                <div class="user">
+                    <span id="userDisplay">admin</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Dashboard ===== -->
+            <div id="dashboardTab" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-cubes"></i>
+                        <div>
+                            <h4>إجمالي المنتجات</h4>
+                            <p id="totalCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-arrow-up"></i>
+                        <div>
+                            <h4>أعلى سعر</h4>
+                            <p id="maxPrice">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-arrow-down"></i>
+                        <div>
+                            <h4>أقل سعر</h4>
+                            <p id="minPrice">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calculator"></i>
+                        <div>
+                            <h4>متوسط السعر</h4>
+                            <p id="avgPrice">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Prices ===== -->
+            <div id="pricesTab" class="tab-content">
+                <div class="table-toolbar">
+                    <input type="text" id="searchInput" placeholder="🔍 بحث عن منتج..." />
+                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                        <button id="exportExcel"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                        <button id="refreshBtn" style="background:#6c757d;"><i class="fas fa-sync"></i> تحديث</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>المنتج</th>
+                                <th>العدد</th>
+                                <th>السعر</th>
+                                <th>الفئة</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- يتم إدراج البيانات هنا -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Add Product ===== -->
+            <div id="addTab" class="tab-content">
+                <div class="form-card">
+                    <h3 style="margin-bottom:1.2rem;"><i class="fas fa-plus-circle"></i> إضافة منتج جديد</h3>
+                    <form id="addProductForm">
+                        <div class="group">
+                            <label>اسم المنتج <span style="color:red;">*</span></label>
+                            <input type="text" id="productName" placeholder="مثال: كوفير 4*1" required />
+                        </div>
+                        <div class="group">
+                            <label>العدد</label>
+                            <input type="text" id="productQuantity" placeholder="مثال: 1000" />
+                        </div>
+                        <div class="group">
+                            <label>السعر (ج.م) <span style="color:red;">*</span></label>
+                            <input type="number" id="productPrice" step="0.01" placeholder="مثال: 1000" required />
+                        </div>
+                        <div class="group">
+                            <label>الفئة <span style="color:red;">*</span></label>
+                            <input type="text" id="productCategory" placeholder="مثال: تيك اووي" required />
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> إضافة المنتج</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== TAB: Settings ===== -->
+            <div id="settingsTab" class="tab-content">
+                <div class="settings-card">
+                    <h3 style="margin-bottom:1.2rem;"><i class="fas fa-cog"></i> الإعدادات</h3>
+                    <div class="item">
+                        <label>اسم المستخدم الجديد</label>
+                        <input type="text" id="newUsername" placeholder="اسم المستخدم الجديد" />
+                    </div>
+                    <div class="item">
+                        <label>كلمة المرور الجديدة</label>
+                        <input type="password" id="newPassword" placeholder="كلمة المرور الجديدة" />
+                    </div>
+                    <button id="saveSettings" class="btn-primary"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+                    <hr style="margin:1.5rem 0;border-color:#e6ecf5;" />
+                    <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+                        <button id="resetDataBtn" style="background:#dc3545;padding:0.8rem 1.5rem;border:none;border-radius:1rem;color:white;cursor:pointer;">
+                            <i class="fas fa-undo"></i> استعادة البيانات الافتراضية
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
